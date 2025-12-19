@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Local Player</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-brands fa-spotify"></i>
+                <span>Local Player</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search</span>
+                </a>
+                <a href="#" class="nav-item" id="libraryTab">
+                    <i class="fa-solid fa-book"></i>
+                    <span>Your Library</span>
+                </a>
+            </nav>
+
+            <div class="add-music-section">
+                <button class="add-music-btn" id="addMusicBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Music
+                </button>
+                <input type="file" id="fileInput" accept="audio/*" multiple hidden>
+            </div>
+
+            <div class="playlist-section">
+                <h3>Playlists</h3>
+                <div class="playlist-list" id="playlistList">
+                    <div class="playlist-item active">
+                        <i class="fa-solid fa-music"></i>
+                        <span>All Songs</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="nav-buttons">
+                    <button class="nav-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="nav-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="user-section">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="welcome-section" id="welcomeSection">
+                    <h1>Welcome to Local Player</h1>
+                    <p>Start by adding your music files</p>
+                    <button class="btn-primary" id="welcomeAddBtn">
+                        <i class="fa-solid fa-folder-open"></i>
+                        Add Music Files
+                    </button>
+                </div>
+
+                <div class="library-section" id="librarySection" style="display: none;">
+                    <div class="section-header">
+                        <h2>Your Library</h2>
+                        <div class="view-options">
+                            <button class="view-btn active" data-view="grid">
+                                <i class="fa-solid fa-grip"></i>
+                            </button>
+                            <button class="view-btn" data-view="list">
+                                <i class="fa-solid fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="tracks-grid" id="tracksGrid">
+                        <!-- Tracks will be dynamically inserted here -->
+                    </div>
+
+                    <div class="tracks-list" id="tracksList" style="display: none;">
+                        <table class="tracks-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Title</th>
+                                    <th>Artist</th>
+                                    <th>Album</th>
+                                    <th><i class="fa-regular fa-clock"></i></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tracksTableBody">
+                                <!-- Tracks will be dynamically inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Now Playing Bar -->
+        <footer class="now-playing-bar">
+            <div class="track-info">
+                <div class="track-album-art" id="currentAlbumArt">
+                    <i class="fa-solid fa-music"></i>
+                </div>
+                <div class="track-details">
+                    <div class="track-title" id="currentTitle">No track playing</div>
+                    <div class="track-artist" id="currentArtist">-</div>
+                </div>
+                <button class="btn-icon like-btn">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="player-controls">
+                <div class="control-buttons">
+                    <button class="btn-icon" id="shuffleBtn">
+                        <i class="fa-solid fa-shuffle"></i>
+                    </button>
+                    <button class="btn-icon" id="prevBtn">
+                        <i class="fa-solid fa-backward-step"></i>
+                    </button>
+                    <button class="btn-icon btn-play" id="playPauseBtn">
+                        <i class="fa-solid fa-play"></i>
+                    </button>
+                    <button class="btn-icon" id="nextBtn">
+                        <i class="fa-solid fa-forward-step"></i>
+                    </button>
+                    <button class="btn-icon" id="repeatBtn">
+                        <i class="fa-solid fa-repeat"></i>
+                    </button>
+                </div>
+                <div class="progress-bar-container">
+                    <span class="time-display" id="currentTime">0:00</span>
+                    <div class="progress-bar">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="progressFill"></div>
+                            <div class="progress-bar-thumb" id="progressThumb"></div>
+                        </div>
+                        <input type="range" class="progress-input" id="progressInput" min="0" max="100" value="0">
+                    </div>
+                    <span class="time-display" id="totalTime">0:00</span>
+                </div>
+            </div>
+
+            <div class="volume-controls">
+                <button class="btn-icon" id="queueBtn">
+                    <i class="fa-solid fa-list"></i>
+                </button>
+                <button class="btn-icon" id="volumeBtn">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <div class="volume-bar">
+                    <div class="volume-bar-bg">
+                        <div class="volume-bar-fill" id="volumeFill"></div>
+                    </div>
+                    <input type="range" class="volume-input" id="volumeInput" min="0" max="100" value="70">
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
