@@ -466,7 +466,52 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Set initial volume
     player.audio.volume = 0.7;
+    
+    // Set up Electron IPC listeners if running in Electron
+    if (window.electronAPI) {
+        setupElectronIntegration();
+    }
 });
+
+// Electron integration
+function setupElectronIntegration() {
+    // Handle file select trigger from menu
+    window.electronAPI.onTriggerFileSelect(() => {
+        if (player && player.fileInput) {
+            player.fileInput.click();
+        }
+    });
+    
+    // Handle playback controls from menu
+    window.electronAPI.onPlaybackControl((action) => {
+        if (!player) return;
+        
+        switch (action) {
+            case 'play-pause':
+                player.togglePlayPause();
+                break;
+            case 'next':
+                player.playNext();
+                break;
+            case 'prev':
+                player.playPrevious();
+                break;
+            case 'shuffle':
+                player.toggleShuffle();
+                break;
+            case 'repeat':
+                player.toggleRepeat();
+                break;
+        }
+    });
+    
+    // Handle view controls from menu
+    window.electronAPI.onViewControl((view) => {
+        if (player) {
+            player.switchView(view);
+        }
+    });
+}
 
 // Keyboard shortcuts
 document.addEventListener('keydown', (e) => {
